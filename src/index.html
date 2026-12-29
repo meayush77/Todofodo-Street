@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Todu Fodu Games • Mumbai</title>
+<style>
+@font-face{font-family:poster;src:url(data:font/ttf;base64,%%FONT%%)}@font-face{font-family:sign;src:url(data:font/ttf;base64,%%SIGN%%)}
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--m:6.8vw;--cream:#fff3db;--fire:#ff805c;--sea:#7af6dc}
+body{background:#071820;color:var(--cream);margin:0;overflow:hidden;font:16px Arial,sans-serif}
+canvas,section,.art{position:fixed;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}
+#hud{pointer-events:none}
+.art{background:center/cover url(data:image/png;base64,%%COVER%%)}
+#home:before{content:'';position:fixed;inset:0;background:linear-gradient(90deg,#020d16aa,transparent 56%),linear-gradient(0deg,#02121bb8,transparent 20%)}
+header,footer,main{position:absolute;left:var(--m)}
+header,footer,nav,.brand,button{display:flex;align-items:center}
+header,footer{right:var(--m);justify-content:space-between}
+header{top:5.4vh}footer{bottom:5vh}
+.brand{font:24px poster;letter-spacing:2px;gap:9px}.brand svg{width:43px}
+.brand small,footer,.micro,.tag{font:700 11px monospace;letter-spacing:2px;text-transform:uppercase}
+main{top:49%;transform:translateY(-50%);width:clamp(270px,24vw,378px)}
+h1,h2,p{margin:0}
+h1{font:clamp(120px,min(16vw,25vh),260px)/.82 poster;letter-spacing:-.025em;transform:skewX(-8deg);-webkit-text-stroke:.023em}
+.signature{color:var(--fire);font:bold clamp(64px,min(7.8vw,12.5vh),132px)/.85 sign;transform:rotate(-10deg);transform-origin:left;margin:-.29em 0 .52em 0;text-shadow:1px 3px 0 #44181e;letter-spacing:-.07em}
+.micro{display:flex;align-items:center;gap:12px;font-size:11px;margin-bottom:24px}.micro:before{content:'';width:28px;height:2px;background:var(--fire)}
+button{font:21px poster;color:inherit;background:none;border:0;cursor:pointer;padding:0;letter-spacing:1.4px;gap:14px;justify-content:center}
+button:hover,button:focus-visible{color:var(--sea)}
+button svg{width:21px;height:21px}
+nav{gap:14px}
+.primary,.option{padding:0 21px;border-radius:5px;font-size:clamp(19px,2.8vh,26px);width:100%;justify-content:flex-start;height:clamp(46px,7vh,68px);margin-top:9px}
+.primary,.primary:hover{background:var(--fire);color:#15191c}
+.primary:hover{background:#ffaa79}
+.primary b{margin-left:auto;font:24px Arial}
+.option{background:#071a26be;border:1px solid #fff4dd50;backdrop-filter:blur(8px)}
+.option:hover{background:#122b34ed}
+.utility{display:flex;gap:30px;margin-top:24px}.utility button{font-size:17px;gap:8px}
+footer{font-size:10px;color:#fff3dcbb}.dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--sea);margin-right:9px}
+.round{border:1px solid #fff5;border-radius:50%;width:43px;height:43px;background:#081b2699;backdrop-filter:blur(8px)}
+#bar{position:fixed;right:18px;top:18px;gap:8px}#bar button{width:39px;height:39px}
+#modal{display:grid;place-items:center;background:#03111cb5;backdrop-filter:blur(9px)}
+article{padding:30px;max-height:94vh;overflow:auto;width:min(94vw,458px);background:#0b2029f7;border:1px solid #ffeace40;border-radius:12px}
+article,article *{touch-action:pan-y}
+h2{font:46px/1 poster;letter-spacing:1px;margin:14px 0}
+p{color:#d8e5e6;line-height:1.48;font-size:14px;margin:14px 0}
+.tag{color:var(--fire)}
+#body label,#body div{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.4;padding:8px 0;border-bottom:1px solid #fff2}
+#body b{color:var(--sea);text-align:right}select{color:white;background:#243a43;padding:6px;border:0;border-radius:4px}
+#actions{margin-top:21px}#actions button{justify-content:center;font-size:18px;height:44px}
+#pad,#pads{position:absolute;bottom:5%;pointer-events:auto}
+#pad{left:5%;display:grid;place-items:center;width:126px;height:126px;background:#05172660;border:2px solid #fff8;border-radius:50%}
+#pad b{width:55px;height:55px;border-radius:50%;background:#fff6;border:1px solid #fffb}
+#touch{pointer-events:none}
+#pads{right:4%;display:grid;grid-template-columns:repeat(3,61px);gap:7px}
+#pads button{font-size:15px;letter-spacing:.7px;height:50px;background:#061424a8;border-radius:9px;border:1px solid #fff6}
+#pads button.hot{background:#e75933dd}
+#pads button:active{background:#008370}
+@media(max-width:670px) and (orientation:portrait){
+.art{background-position:65% center}#home:before{background:linear-gradient(0deg,#04121cf7 1%,#07142380 52%,transparent 90%)}main{top:auto;bottom:12%;transform:none;width:min(80vw,330px)}footer span:last-child,.micro{display:none}.signature{font-size:66px}h1{font-size:123px}.utility{margin-top:16px}.round{width:37px;height:37px}#pads{grid-template-columns:repeat(3,46px)}#pad{width:98px;height:98px}#bar{top:10px;right:10px}#bar button{height:32px;width:32px}
+}
+@media(max-height:580px){:root{--m:5vw}.micro,footer{display:none}main{top:54%;width:238px}h1{font-size:24vh}.signature{font-size:13vh;margin-bottom:.32em}.utility{margin-top:11px}.utility button{font-size:15px}header{top:4vh}.brand{font-size:18px}.brand svg{width:32px}.round{width:34px;height:34px}.primary,.option{height:10vh;min-height:32px;font-size:17px;margin-top:6px}article{padding:17px}h2{font-size:34px}#actions{margin-top:12px}#actions button{height:36px}#pads button{height:39px}#pads{grid-template-columns:repeat(3,50px)}#pad{width:111px;height:111px}}
+
+main{width:clamp(260px,25vw,404px);top:51%}
+h1{transform:none;font:inherit;width:120%;margin:0 0 2.8vh -2%;line-height:0}
+h1 svg{width:100%;overflow:visible}
+.micro{margin-bottom:2vh;color:#9ff6e2}
+#home:before{background:linear-gradient(90deg,#001421a0,transparent 56%),linear-gradient(0deg,#08151aa0,transparent 15%)}
+#profile{width:31px;height:31px;object-fit:cover;border-radius:50%}
+.roster{padding-left:16px;font-size:18px}
+.roster b{font:10px monospace;color:var(--sea);letter-spacing:1.2px;margin-left:auto}
+article.crew{width:min(800px,95vw)}
+#body .choice{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch;border:0}
+.choice button{border-radius:7px;overflow:hidden;display:block;background:#14313a;font:17px poster;letter-spacing:.6px;padding:0 0 9px;border:2px solid transparent}
+.choice img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;margin-bottom:7px}
+.choice button:hover,.choice .chosen{border-color:var(--fire);color:var(--fire)}
+#noticeBox{position:fixed;inset:0;pointer-events:none}
+@media(max-width:680px) and (orientation:portrait){main{width:min(76vw,300px);top:auto;bottom:11%}h1{width:108%}#body .choice{grid-template-columns:repeat(2,1fr)}.art{background-position:76% center}#home:before{background:linear-gradient(0deg,#021725fa 15%,#031224bf 44%,transparent 72%)}}
+@media(max-height:600px){main{width:230px;top:55%}h1{width:min(63vh,106%);margin-bottom:1.8vh}.roster{font-size:15px}.roster img{height:24px;width:24px}.choice img{height:17vh}.choice button{font-size:14px}.micro{display:none}}
+@media(max-height:385px){main{top:55%;width:213px}h1{width:49vh}header{top:2.5vh}.utility{margin-top:6px}}
+@media(max-height:580px){footer{display:flex;bottom:2%;font:10px Arial;letter-spacing:.5px;text-transform:none}footer span:last-child{display:none}}
+@media(max-height:460px){footer{left:auto;right:4vw;bottom:2.5%;background:#081722bf;padding:4px 8px;border-radius:5px}}
+@media(max-width:670px){footer{font:11px Arial;letter-spacing:.3px;text-transform:none}}
+#start{background:#ffbf4e;color:#171f26}
+#start:hover{background:#ffdd89}
+@media(max-height:740px){main{top:52%}h1{width:min(46vh,100%)}.option,.primary{height:6.4vh;min-height:32px;margin-top:6px}.utility{margin-top:10px}}
+@media(max-height:490px){main{top:55%;width:205px}h1{width:42vh}.option,.primary{height:8.6vh;min-height:27px;font-size:16px}.utility{margin-top:4px}}
+article section{position:static;inset:auto;width:auto;height:auto}
+#bar button:hover {border-color:var(--sea)}
+#bar #phone {background:#074a45e6;color:#95ffe1;border-color:#96ffda88}
+#modal:has(.handset) {background:linear-gradient(90deg,#04132820 20%,#061827bc);place-items:center end;backdrop-filter:none;padding:2vh 4vw}
+article.handset {width:min(348px,94vw);border-radius:26px;border:3px solid #354958;background:linear-gradient(160deg,#123443,#071724 62%);padding:21px;box-shadow:0 16px 70px #010a13aa}
+.handset .tag,.motors .tag{font-size:11px;letter-spacing:1.1px}
+.handset h2,.motors h2{font-size:35px;margin:10px 0}
+.handset small,.motors small{display:block;color:#9ebdc4;font:12px Arial;letter-spacing:.3px}
+.handset #actions,.motors #actions{margin-top:9px}
+.handset #actions button,.motors #actions button{height:38px}
+.book{max-height:52vh;overflow-y:auto;margin:10px 0 13px;scrollbar-color:#487983 transparent}
+.book button{width:100%;justify-content:flex-start;border-bottom:1px solid #93dfff19;gap:11px;padding:8px 3px;font-size:18px;letter-spacing:.5px;text-align:left}
+.book img{border-radius:50%;width:36px;height:36px;object-fit:cover}
+.book b{margin-left:auto;letter-spacing:1px;font-size:14px}
+.apps,.gridcars{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.apps button,.gridcars button{background:#73efcf14;border:1px solid #72efce38;border-radius:8px;padding:10px 6px;color:#86f6d5;font-size:16px;letter-spacing:.45px}
+.gridcars button{display:block;text-align:left;padding:12px;color:#fff5df;font-size:19px}
+.gridcars small{color:#7defce;font:11px monospace;margin-bottom:3px}
+.gridcars button:hover,.apps button:hover{background:#387372}
+.liveCall{text-align:center}.liveCall img{display:block;margin:18px auto 11px;object-fit:cover;border-radius:50%;width:min(100px,19vh);aspect-ratio:1;border:3px solid #84edca}
+.liveCall strong{display:block;color:#92ffde;margin:8px;font:14px monospace}
+.liveCall p{font-size:17px;min-height:2.8em}
+#digits{background:#061620;color:white;border:1px solid #448981;width:100%;padding:13px;font:20px monospace;border-radius:7px;text-transform:uppercase;user-select:text}
+@media(max-height:620px){.handset #actions button,.motors #actions button{height:32px}.handset h2,.motors h2{font-size:26px}.book{max-height:39vh}article.handset,article.motors{padding:14px}#pads button{height:37px}#pads{gap:4px}#bar button{width:31px;height:31px}#bar{gap:4px;top:9px;right:10px}.gridcars{grid-template-columns:repeat(3,1fr)}.gridcars button{padding:6px;font-size:16px}}
+article.motors{width:min(94vw,570px)}
+@media(min-width:540px){.gridcars{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:520px){
+ .book{max-height:calc(89vh - 187px);min-height:94px}
+ #modal:has(.handset){padding-right:2vw}
+ .handset .liveCall img{margin:6px auto;width:14vh}
+ .handset .liveCall p{font-size:15px;margin:6px 0}
+ .motors #actions{display:flex;gap:6px}.motors p{margin:7px 0}
+}
+@media(max-width:550px){#bar{gap:3px;top:9px;right:8px}#bar button{width:30px;height:30px}}
+
+#faces{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:4vh 4vw;background:linear-gradient(90deg,#010b1f70,transparent 32%,transparent 68%,#010b1f70)}
+#faces button{pointer-events:auto;border:1px solid #fff6;border-radius:8px;background:#0b1b27c9;padding:8px 16px;color:var(--cream);font:21px poster}
+#faces .browse{width:min(95%,830px);display:flex;justify-content:space-between}
+#faces #faceName{font:clamp(23px,5vh,49px)/1 poster;letter-spacing:1px}
+#faces #useFace{background:var(--sea);color:#0b1b27}
+#faces .caption{text-align:center;display:flex;gap:12px;align-items:center;flex-direction:column;text-shadow:0 2px 4px #001}
+#bar #inspect{font:16px poster;color:#ffe5b7}
+#faces .topline{font:700 11px Arial;letter-spacing:2px;color:var(--sea)}
+@media(max-height:470px){#faces .caption{gap:4px}#faces button{padding:5px 13px;font-size:18px}}
+#boom{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);border:1px solid #ffb99d;color:#fff5e6;pointer-events:auto;background:#702e25ed;padding:9px 14px;border-radius:8px;font:19px poster}
+#body details{border-bottom:1px solid #fff3}
+#body summary{cursor:pointer;padding:13px 0;font:22px poster;color:var(--sea);letter-spacing:.5px}
+#body details[open] summary{color:var(--fire)}
+#body details p{margin:0 0 14px;line-height:1.48;color:#e5eeee}
+#body details b{color:var(--sea)}
+@media(max-width:680px){#bar{gap:3px;right:7px;top:8px}#bar button{width:30px;height:30px}#bar #inspect{font-size:13px}}
+#faces #closeFace{position:absolute;top:9px;right:9px;border:none;background:transparent;font:28px Arial;padding:4px 12px}
+</style></head>
+<body>
+<canvas id="view"></canvas><canvas id="hud"></canvas>
+<div class="art" id="art"></div>
+<section id="home">
+<header><div class="brand"><svg viewBox="0 0 54 36" fill="#ff815d"><path d="M0 32 18 3h10L10 32zm16 0L34 3h9L25 32zm15 0L45 10l9 22H43l-1-7-4 7Z"/></svg>T F G <small>ORIGINALS</small></div><nav><button title="Audio" id="audio" class="round" data-i="sound"></button><button title="Fullscreen" id="full" class="round" data-i="full"></button></nav></header>
+<main><div class="micro">MUMBAI &nbsp; / &nbsp; STREET EDITION</div><h1><svg viewBox="0 0 414 166" role="img" aria-label="Todu Fodu Games"><g transform="skewX(-8) translate(17 0)"><text x="0" y="112" textLength="394" lengthAdjust="spacingAndGlyphs" fill="#fff2d7" font-family="poster" font-size="147" stroke="#fff2d7" stroke-width="3">TODU FODU</text><path fill="#ff805c" d="M8 125H202L174 130H8Z"/></g><text x="198" y="155" transform="rotate(-7 192 150)" font-family="sign" font-size="76" fill="#ff805c">Games</text></svg></h1>
+<button class="primary" id="start"><span data-i="play"></span><span id="playText">Enter Mumbai</span><b>→</b></button>
+<button class="option" id="fly"><span data-i="jet"></span>Jet free flight</button>
+<button class="option roster" id="roster"><img id="profile"><span id="crewName">CarryMinati</span><b>CHANGE</b></button><div class="utility"><button id="how"><span data-i="keys"></span>Controls</button><button id="settings"><span data-i="gear"></span>Settings</button></div>
+</main>
+<footer><span><i class="dot"></i>I  3D faces  •  H  Phone  •  Q  Kit  •  Y  Codes</span><span>Mumbai &nbsp; • &nbsp; 19° N &nbsp; 73° E</span></footer>
+</section>
+<div id="faces" hidden><button id="closeFace" aria-label="Cancel">×</button><div id="faceIndex" class="topline"></div><div class="browse"><button id="prevFace" aria-label="Previous player">‹</button><button id="nextFace" aria-label="Next player">›</button></div><div class="caption"><span id="faceName"></span><button id="useFace">Play as selected</button></div></div>
+<nav id="bar" hidden><button class="round" id="inspect" title="3D faces (I)">3D</button><button class="round" id="phone" title="Phone (H)" data-i="phone"></button><button class="round" id="music" title="Radio (T)" data-i="music"></button><button class="round" title="Map" data-i="map" id="map"></button><button class="round" title="Camera" data-i="cam" id="camera"></button><button class="round" title="Pause" data-i="pause" id="pause"></button></nav>
+<section id="touch" hidden><div id="pad"><b></b></div><div id="pads"></div><button id="boom" hidden>BOOM</button></section>
+<section id="modal" hidden><article><div class="tag">TFG &nbsp; / &nbsp; STREET EDITION</div><h2 id="title"></h2><div id="body"></div><div id="actions"></div></article></section>
+<script>/*GAME*/</script></body></html>

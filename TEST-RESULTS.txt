@@ -1,0 +1,92 @@
+Todu Fodu Games • Mumbai / motorcycle contact fix
+
+Game SHA-256  2bc74bb061dc4e6abf37731bcb84887359901d9a45c68768c1821522870bf024
+Guide SHA-256 c529763c5c7e3ccda581d12c5888cdd520c022e075c2e5203242fb89617e91e6
+
+Baseline
+With the car at x 478.52 and z 446 and a starting speed of 27 m/s, the previous release passed into the bike without impact feedback or damage. The bike was a rendered instance with only a proximity stop.
+No vehicle response 100 25.66666666666667 at z 441.61851851851856
+
+What changed
+The market's 12 motorbikes now have individual collision state. Player vehicle contact uses oriented body footprints. The outward push, fall and separated rider are simulated at the game's physics step. The bike stays on the road while nearby. Resetting the session restores the bikes.
+
+Simulation and regression tests (node test.cjs)
+buildWorld: 5.014s
+Frame foot draw calls 304 visible triangles 384580
+Loaded and seated 0 CarryMinati
+Loaded and seated 1 Mythpat
+Loaded and seated 2 Triggered Insaan
+Loaded and seated 3 Scout
+Loaded and seated 4 Mortal
+Loaded and seated 5 Jonathan
+Loaded and seated 6 Payal Gaming
+Loaded and seated 7 Techno Gamerz
+Loaded and seated 8 Total Gaming
+Loaded and seated 9 Dynamo Gaming
+Frame car draw calls 156 visible triangles 205524
+Frame boat draw calls 144 visible triangles 142183
+Frame jet draw calls 253 visible triangles 255826
+Mission 0 result Mission complete steps 5846 pos [ 299.98274747137395, 0.045, -97.05004589419102 ] hp 46.95999999999992
+Mission 1 result Mission complete steps 2792 pos [ 140.540346104329, 0.045, 262.979166799377 ] hp 98.44
+Mission 2 result Mission complete steps 5686 pos [ -125.63384474029007, -0.39838405109588765, 387.1195729334209 ] hp 100
+Mission 3 result Mission complete steps 2416 pos [ 805.2174699706708, 0.045, 540.9544911537613 ] hp 96.88
+Mission 4 result Mission complete steps 2046 pos [ 114.06377694403034, 421.66822458725153, -8383.224619363644 ] hp 100
+Mission 5 result Mission complete steps 2705 pos [ -335, 295, -5720.519876542926 ] hp 100
+Collision dialog 0 [ 49.916666666666735, 0.045, 486 ]
+Frame foot draw calls 214 visible triangles 244945
+Frame boat draw calls 147 visible triangles 157715
+Frame foot draw calls 233 visible triangles 260559
+Garage, patrol, throttle, narrow-screen HUD and pause tests passed
+[
+  [ 140, 0, -190 ],
+  [ 140, 0, -190 ],
+  [ 0, 0, -190 ],
+  [ 0, 0, -370 ],
+  [ 140, 0, -370 ],
+  [ 140, 0, -370 ]
+]
+Character selection, camera, five-star patrol and bridge routing OK
+Station selection, speed reward, sailing, patrol car, scene skip and lightning toggle passed.
+Bumper contact moved target by 3.06 metres without hiding it
+Near miss, fall, persistent body, single payout, melee contact and breakaway lamp passed
+Bonnet and three-patrol separation passed
+Finite positions in 886 geometries and driver seat heights passed
+All moving cars have drivers. Market driver exit, parked-car swap and pursuit passed.
+ALLCARS and all 9 driveable models passed
+Four firearms, bomb and RDX across all ten players, cooldowns and cleanup passed
+PASS Calls only kept all six events, driving, collisions and thefts silent
+PASS opt-in voice only for separated hard impacts or takeovers, with a 30s cooldown. No repeats on continuous contact, low speed, idle or Off.
+PASS key 6 direct hits on nine models, moving and parked traffic, patrol, wreck persistence, repair, missed throw and reset
+PASS key 7 direct hits on nine models, moving and parked traffic, patrol, wreck persistence, repair, missed throw and reset
+PASS separate blast areas, loadout switching during flight and replacement car after destruction
+PASS simultaneous damage, switching cars after a wreck, distance cleanup and restart after entering a car during a throw
+4 pickups forward peak body overlap 0 m, first car moved 11.86 m
+4 pickups reverse peak body overlap 0 m, first car moved 10.27 m
+PASS bench 1 / physical separation across 243 fleet and angle pairs plus forward and reverse queues
+PASS bench 2 / car and auto pedestrian strikes, fall and rest, plus earlier melee, near miss and single payout checks
+PASS bench 3 / four guns, impact throws, missed throws, shooting a remote and triggering four remotes together
+PASS bench 4 / drive the Sea Link, GPS, BKC colliders, water, deck height and all six mission paths
+PASS bench 5 / ten separate projected head meshes, face textures and rig parenting through seat switches
+PASS motorcycle / rear displacement 12.97 m, damage events 1
+PASS motorcycle / auto rear displacement 6.72 m, damage events 1
+PASS motorcycle / head-on displacement 10.60 m, damage events 1
+PASS motorcycle / reverse displacement 5.19 m, damage events 1
+PASS motorcycle / side displacement 7.02 m, damage events 1
+PASS motorcycle / boost displacement 21.12 m, damage events 1
+PASS motorcycle / clean miss, stopped car, moving off, settling, persistence, reset
+
+Software WebGL in Chromium (node render-check.cjs bike autoHit)
+Two controlled frames using the gameplay modules, one each for the car and auto. GL 0 indicates no WebGL error on the sampled frame.
+Loaded 10 portraits and switched all profiles
+{ mode: 'bike', player: 0, GL: 0, draws: 176, triangles: 237369 }
+{ mode: 'autoHit', player: 0, GL: 0, draws: 192, triangles: 244700 }
+PASS WebGL checks
+
+Build checks
+PASS 10 unique portraits, 5 complete GLB models and embedded payloads. No auto fare launcher.
+PASS local imports
+PASS standalone JavaScript syntax. Original HTML checksum unchanged.
+PASS 40 source and test files parsed.
+
+Scope
+This patch covers player-driven car and auto collisions with Crawford Market bikes. The fall uses a posed mesh, not a full ragdoll. Tests used simulated inputs and software WebGL. No physical phone or laptop performance benchmark was run.

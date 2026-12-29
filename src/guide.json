@@ -1,0 +1,51 @@
+[
+ ["Start here","Save Todu-Fodu-Streets.html and open it in Chrome, Edge or Brave with WebGL 2 enabled. Select Change, pick your player and choose Enter Mumbai. Start in Crawford Market. No server or installation is needed.",[
+ ["I or 3D","Inspect the face. Drag to rotate. Use the arrows or A and D to browse all ten players. Enter or Play as selected confirms. I or Esc cancels."],
+ ["K or Cast","Switch immediately. The selected name appears on the HUD. The other nine cast members gather near the auto stand."],
+ ["Esc or P","Pause. Open Controls for this guide or Fast travel for the Sea Link, BKC, market, coast, boat and jet. Fast travel ends the current event."],
+ ["Phone or tablet","Use landscape mode. Turn Touch controls on in Settings if the stick is missing. Drag the left stick to move and swipe the scene to look around."],
+ ["If the screen is blank","Open the downloaded HTML in a browser outside the preview. Enable graphics acceleration. Start with Adaptive and Clear weather. If WebGL 2 is unavailable, use another device."]]],
+ ["Walking and fighting","Get out of the vehicle first. Combat happens on foot. Photo mode blocks attacks, so close it with Z or Photo before fighting.",[
+ ["W S A D","W goes forward, S goes back. A and D turn. The arrow keys also work. Hold Shift to sprint. Space jumps."],
+ ["F or Punch","Face an ordinary pedestrian within about one game metre. Tap F to punch. Wait about half a second between swings. You can also use X with Hands selected."],
+ ["Q or Kit","Choose a loadout. Keys 1 to 8 are shortcuts. Choose 1 to return to hands. The ten selectable cast members are protected."],
+ ["2 3 4 5","Pistol, SMG, shotgun and carbine. Align the reticle with the target using A and D or drag while equipped. Hold X, left click or Fire. Ammunition is unlimited."],
+ ["Vehicle damage","Repeated hits display the remaining vehicle condition. At zero the car becomes a wreck. Ordinary bumper contact pushes the other car. It does not cause an instant explosion."],
+ ["Cash and wanted stars","Walk over a dropped cash icon to collect it once. Crime raises up to five wanted stars. Get clear of patrols and stay away until the escape timer ends."]]],
+ ["Bombs and remote control","All ten players share these arcade controls. On a touchscreen, open Kit, select the item, then tap Throw. Supplies refill automatically. Up to ten throws may be active at once.",[
+ ["6   Bomb","Face a car and tap X or left click. A car hit triggers an immediate effect. A missed throw goes off automatically after a short delay."],
+ ["7   RDX","Use the same input for a wider in-game effect. It also triggers on vehicle contact or after a short delay."],
+ ["8   Remote","Tap X to throw one. It waits where it lands. Repeat to place several. Switching to a different item retains your active remotes."],
+ ["L or BOOM","While on foot, trigger all active throws together. BOOM appears on touch devices while a throw is active. An item that already went off cannot be triggered again."],
+ ["Shoot a remote","Switch to a gun, line up a waiting remote and fire to trigger that item. Use L for the whole group."],
+ ["R or FIXIT","Restarting clears active throws. To restore your own destroyed car without restarting, press Y, type FIXIT and send. Wrecks cannot be driven."]]],
+ ["Driving, map and progress","Head to the green phone icon or press Y to access the motor pool. To find a vehicle in the street, walk up to it until the Enter or Take prompt appears.",[
+ ["E or Enter","Enter the auto, board a boat or take a car. Taking an occupied vehicle displaces its driver and attracts police. Slow down before exiting with E."],
+ ["W S A D","Accelerate, reverse and steer. Use the left stick on phones. Hold Shift for boost, Space for braking or drifting. F sounds the horn."],
+ ["M or map icon","Tap the map to set a waypoint. The gold route follows roads and the Sea Link. Missions take priority over a personal waypoint. M closes the map."],
+ ["N or Jobs","Choose one of six events. Follow the marked checkpoints. Tap or press Space to skip an intro. The auto is a free-roam vehicle."],
+ ["G or Garage","At the garage, repair, repaint or upgrade. Use Pause → Garage & repairs to travel there. Fast travel drops the current event."],
+ ["Z or Photo","Stand by a pink P pin. Open the camera with Z, use Space or Snap for the photo and close it with Z. A first photo earns ₹450. Pass an S marker at 135 km/h for a one-time ₹750 reward."],
+ ["R","Restart the current activity. Money, upgrades, paint, records, selected player and unlocked cars can persist when browser storage is available. Your exact location and active event are temporary."]]],
+ ["Phone, codes and cars","H opens the phone on the ground. The green phone button also works in flight. Pick a contact to call, switch or mark their location. These are fictional in-game numbers.",[
+ ["Y or Dial & cheats","Type a code or a four-digit extension and press Enter or Send. Codes ignore capitalization."],
+ ["ALLCARS","Unlock all nine motor pool slots. Choose a model. Open the list again with O or Cars. Finish or exit missions before swapping cars."],
+ ["THAR","Call the Sahyadri 4×4 in free roam. Leave room nearby on a clear road."],
+ ["CLEAR","Remove all wanted stars."],
+ ["FIXIT","Restore health, boost and the current damaged car."],
+ ["PAISA","Add ₹5,000."],
+ ["7101 / 7102","CarryMinati / Mythpat"],
+ ["7103 / 7104","Triggered Insaan / Scout"],
+ ["7105 / 7106","Mortal / Jonathan"],
+ ["7107 / 7108","Payal Gaming / Techno Gamerz"],
+ ["7109 / 7110","Total Gaming / Dynamo Gaming"]]],
+ ["Air, sea and camera","J starts jet free flight. B takes you to the marina in a boat. Both leave the current mission. On mobile, use Pause → Fast travel.",[
+ ["Boat","W and S control speed, A and D turn. Slow down by the marina and press E to leave."],
+ ["Jet steering","A and D bank. Up and Down pitch. W and S adjust throttle. Hold Shift for afterburner. On mobile use the stick to bank and pitch."],
+ ["H or Mach","Hold Mach 1 for the vapour cone. Press again or change throttle to release. Jet H is separate from the phone."],
+ ["Q / L / E","Roll, level, autoland. In flight L levels the jet. Space fires at drones in Sky Patrol. Look for the lock indicator."],
+ ["C or camera icon","Cycle views. With hands selected on foot, press C twice for a closer front view. Drag to orbit. Equipped items use an aiming view."],
+ ["V","Hide or show the desktop HUD for screenshots."],
+ ["T / U","T cycles the three stations and radio off. U mutes or restores game audio. Tap the music icon to change stations."],
+ ["Settings","Voice defaults to Calls only. Off silences dialogue while keeping captions. Calls + events adds occasional reactions. Set weather, time, graphics, touch controls and lightning here. Disable lightning if sensitive to flashes."]]]
+]

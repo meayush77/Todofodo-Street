@@ -1,0 +1,1 @@
+module.exports=['yellow-sports-car','blue-sports-car','japanese-style-police-car','t-pose-male-character','t-pose-female-character'].map(name=>require('fs').readFileSync(__dirname+'/src/meshes/'+name+'.glb').toString('base64'))
